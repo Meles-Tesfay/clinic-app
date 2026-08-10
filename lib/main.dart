@@ -3,11 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme/app_theme.dart';
 import 'core/routes/app_router.dart';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'core/config/firebase_env_options.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Firebase initialization will go here once configured
-  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  
+  await dotenv.load(fileName: ".env");
+  await Firebase.initializeApp(
+    options: DefaultFirebaseEnvOptions.currentPlatform,
+  );
+
   runApp(
     const ProviderScope(
       child: ClinicApp(),
